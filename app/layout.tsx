@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
-import { Vazirmatn, Silkscreen, Space_Grotesk } from "next/font/google";
+import { Inter, Silkscreen, Vazirmatn } from "next/font/google";
 import "./globals.css";
 
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800"],
-  variable: "--font-vazirmatn",
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 const silkscreen = Silkscreen({
-  subsets: ["latin"],
   weight: ["400", "700"],
+  subsets: ["latin"],
   variable: "--font-silkscreen",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space",
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-vazirmatn",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "GOLDCRAFT — mc.goldcraft.ir | سرور ماینکرفت",
+  title: "GOLDCRAFT — Official Minecraft Server | mc.goldcraft.ir",
   description:
-    "سرور رسمی ماینکرفت GOLDCRAFT با آی‌پی mc.goldcraft.ir — Survival, Skyblock, OneBlock, Creative, CakeWars و Anarchy.",
+    "Official GOLDCRAFT Minecraft network: Survival, Skyblock, OneBlock, Creative, CakeWars, Anarchy. Java & Bedrock 1.20.4 - 1.21+. Join mc.goldcraft.ir",
+  openGraph: {
+    title: "GOLDCRAFT — mc.goldcraft.ir",
+    description: "Handcrafted Minecraft network with 6 game modes. Java & Bedrock supported.",
+    url: "https://mc.goldcraft.ir",
+    siteName: "GOLDCRAFT",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -35,11 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="fa"
-      dir="rtl"
-      className={`${vazirmatn.variable} ${silkscreen.variable} ${spaceGrotesk.variable}`}
-    >
+    <html lang="en" dir="ltr" className={`${inter.variable} ${silkscreen.variable} ${vazirmatn.variable}`}>
       <body>{children}</body>
     </html>
   );
