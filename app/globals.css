@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-vazirmatn), var(--font-space), system-ui, sans-serif;
+  font-family: var(--font-vazirmatn), var(--font-inter), system-ui, sans-serif;
   padding-bottom: 96px;
 }
 
@@ -56,7 +56,6 @@ code {
   unicode-bidi: isolate;
 }
 
-/* Gold Block Wordmark */
 .gold-wordmark {
   font-family: var(--font-silkscreen), var(--font-vazirmatn), sans-serif;
   font-weight: 700;
@@ -68,7 +67,6 @@ code {
   filter: drop-shadow(0 3px 0 var(--gold-dark)) drop-shadow(0 0 14px rgba(245, 184, 46, 0.25));
 }
 
-/* Topbar */
 .topbar {
   position: sticky;
   top: 0;
@@ -154,7 +152,6 @@ code {
   line-height: 1;
 }
 
-/* Hero */
 .hero {
   position: relative;
   min-height: 520px;
@@ -248,7 +245,6 @@ code {
   cursor: pointer;
 }
 
-/* Sections */
 .section {
   padding: 72px 0;
 }
@@ -273,7 +269,6 @@ code {
   color: var(--muted);
 }
 
-/* Modes Grid */
 .modes-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -369,7 +364,6 @@ code {
   font-weight: 700;
 }
 
-/* Crafting */
 .craft-panel {
   background: var(--panel);
   border: 2px solid var(--border);
@@ -407,7 +401,7 @@ code {
 
 .craft-workbench {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 20px;
@@ -468,6 +462,7 @@ code {
   font-size: 1.8rem;
   color: var(--gold-mid);
   line-height: 1;
+  flex-shrink: 0;
 }
 
 html[dir="rtl"] .craft-arrow {
@@ -488,7 +483,6 @@ html[dir="rtl"] .craft-arrow {
   gap: 8px;
 }
 
-/* Community */
 .community-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -534,7 +528,6 @@ html[dir="rtl"] .craft-arrow {
   font-size: 0.85rem;
 }
 
-/* Footer & Hotbar */
 .footer {
   border-top: 2px solid var(--border);
   padding: 24px 0;
@@ -610,7 +603,6 @@ html[dir="rtl"] .craft-arrow {
   text-shadow: 1px 1px 0 #000;
 }
 
-/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -688,9 +680,30 @@ html[dir="rtl"] .craft-arrow {
   .nav-links {
     display: none;
   }
-
   body {
     padding-bottom: 100px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Crafting: vertical stack grid → ↓ → result */
+  .craft-workbench {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+  .craft-arrow {
+    transform: rotate(90deg) !important;
+  }
+  html[dir="rtl"] .craft-arrow {
+    transform: rotate(90deg) !important;
+  }
+  .craft-grid {
+    grid-template-columns: repeat(3, 56px);
+  }
+  .mc-slot {
+    width: 56px;
+    height: 56px;
   }
 }
 
@@ -711,50 +724,40 @@ html[dir="rtl"] .craft-arrow {
     width: 48px;
     height: 40px;
   }
-
   body {
     padding-bottom: 108px;
   }
-
   .topbar-inner {
     gap: 8px;
     min-height: 58px;
   }
-
   .brand-word {
     font-size: 0.95rem;
   }
-
   .online-pill {
     padding: 5px 8px;
     gap: 5px;
     font-size: 0.78rem;
   }
-
   .online-pill .mono-num {
     font-size: 0.72rem;
   }
-
   .lang-btn {
     padding: 6px 10px;
     font-size: 0.75rem;
   }
-
   .section {
     padding: 56px 0;
   }
-
   .section-head {
     margin-bottom: 24px;
   }
 }
 
 @media (max-width: 420px) {
-  /* Hide Online label early to free space */
   .online-pill > span:last-child {
     display: none;
   }
-
   .brand-word {
     font-size: 0.88rem;
   }
@@ -765,7 +768,6 @@ html[dir="rtl"] .craft-arrow {
     width: 44px;
     min-width: 44px;
   }
-
   .online-pill {
     padding: 4px 6px;
   }
