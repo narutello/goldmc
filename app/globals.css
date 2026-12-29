@@ -32,6 +32,17 @@ a {
   text-decoration: none;
 }
 
+button:focus-visible,
+a:focus-visible,
+.mc-slot:focus-visible,
+.mode-card:focus-visible,
+.hotbar-slot:focus-visible,
+.preset-btn:focus-visible,
+.lang-btn:focus-visible {
+  outline: 2px solid var(--gold-mid);
+  outline-offset: 2px;
+}
+
 .container {
   width: min(1160px, 92vw);
   margin: 0 auto;
@@ -263,7 +274,8 @@ code {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.mode-card:hover {
+.mode-card:hover,
+.mode-card:focus-visible {
   transform: translateY(-4px);
   border-color: var(--gold-mid);
 }
@@ -326,6 +338,7 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .cmd-chip {
@@ -430,7 +443,7 @@ code {
 .slot-count {
   position: absolute;
   bottom: 3px;
-  right: 5px;
+  inset-inline-end: 5px;
   font-family: var(--font-silkscreen), sans-serif;
   font-size: 0.75rem;
   color: #fff;
@@ -440,6 +453,11 @@ code {
 .craft-arrow {
   font-size: 1.8rem;
   color: var(--gold-mid);
+  line-height: 1;
+}
+
+html[dir="rtl"] .craft-arrow {
+  transform: scaleX(-1);
 }
 
 .craft-toast {
@@ -526,6 +544,7 @@ code {
   display: flex;
   justify-content: center;
   pointer-events: none;
+  padding-inline: 8px;
 }
 
 .hotbar {
@@ -535,12 +554,17 @@ code {
   padding: 6px;
   background: rgba(14, 18, 26, 0.95);
   border: 2px solid #49546b;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .hotbar-slot {
   position: relative;
   width: 54px;
   height: 44px;
+  min-width: 48px;
+  flex-shrink: 0;
   padding: 0;
   border: 2px solid #2c3548;
   background: #1a202e;
@@ -564,7 +588,7 @@ code {
 .hotbar-num {
   position: absolute;
   top: 1px;
-  left: 3px;
+  inset-inline-start: 3px;
   z-index: 2;
   font-family: var(--font-silkscreen), sans-serif;
   font-size: 0.65rem;
@@ -589,6 +613,8 @@ code {
   border: 2px solid var(--gold-mid);
   padding: 24px;
   box-shadow: 0 10px 0 #080a0f;
+  max-height: min(90vh, 640px);
+  overflow-y: auto;
 }
 
 .modal-head {
@@ -628,6 +654,7 @@ code {
   align-items: center;
   gap: 12px;
   margin-top: 18px;
+  flex-wrap: wrap;
 }
 
 .cmd-box {
@@ -655,5 +682,25 @@ code {
   }
   .stats-row {
     grid-template-columns: 1fr;
+  }
+  .hero {
+    min-height: 420px;
+  }
+  .hero-content {
+    padding: 48px 0;
+  }
+  .hotbar-slot {
+    width: 48px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .online-pill span:last-child {
+    display: none;
+  }
+  .hotbar-slot {
+    width: 44px;
+    min-width: 44px;
   }
 }
